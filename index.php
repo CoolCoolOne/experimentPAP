@@ -364,7 +364,6 @@ if ($USER->IsAuthorized() && $_SERVER["REQUEST_METHOD"] === "POST" && check_bitr
 
 <h2 class="map-heading">Карта сельских населённых пунктов</h2>
 
-<!-- Легенда -->
 <div class="map-legend" id="legendAll" style="display: flex; gap: 15px; margin-bottom: 15px; font-size: 14px; font-weight: 600;">
     <span class="map-legend__item" style="display: flex; align-items: center; gap: 5px;">
         <span style="display:inline-block; width:12px; height:12px; background:#004EA6; border-radius:50%;"></span>
@@ -401,24 +400,22 @@ if ($USER->IsAuthorized() && $_SERVER["REQUEST_METHOD"] === "POST" && check_bitr
 <script src="map-render.js"></script>
 <script src="map-main.js"></script>
 <script>
-// Ждем, пока map-main.js загрузит словари и объявит window.MapUtilsData
+
 document.addEventListener('DOMContentLoaded', async () => {
     let attempts = 0;
-    // Ждем до 10 секунд
     while (!window.MapUtilsData && attempts < 100) {
         await new Promise(r => setTimeout(r, 100));
         attempts++;
     }
 
     if (window.MapUtilsData) {
-        initForms(window.MapUtilsData); // Передаем данные в формы
+        initForms(window.MapUtilsData); 
     } else {
         console.error('Ошибка: window.MapUtilsData так и не появился. Проверьте консоль (F12).');
     }
 });
 
 function initForms(utils) {
-    // Достаем данные из переданного объекта
     const { villagesDict, displayDistrictName, prettyVillage, escapeHtml, pharmaciesMap, DATA_DIR, IGNORED_DISTRICTS } = utils;
 
     if (!villagesDict) {
@@ -426,9 +423,6 @@ function initForms(utils) {
         return;
     }
 
-    // ==========================================
-    // 1. ЛОГИКА ДОБАВЛЕНИЯ ВЫЕЗДОВ
-    // ==========================================
     const formEl = document.getElementById('recordForm');
     if (formEl) {
         const fDistrict = document.getElementById('fDistrict');
@@ -592,9 +586,6 @@ function initForms(utils) {
         fillDistricts();
         fDistrict.addEventListener('change', () => fillVillages(fDistrict.value));
 
-        // ==========================================
-        // 2. ЛОГИКА СПРАВОЧНИКА АПТЕК
-        // ==========================================
         let phPharmacies = [];
         const phDistrict = document.getElementById('phDistrict');
         const phName = document.getElementById('phName');
@@ -811,7 +802,6 @@ function initForms(utils) {
         }
     }
 
-    // Вспомогательные функции для Excel
     function parseDate(val) {
         if (!val) return null;
         const s = String(val).trim();

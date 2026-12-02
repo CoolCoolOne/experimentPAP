@@ -130,7 +130,7 @@ window.MapRender = (function() {
                 let popup = `<div class="map-popup">
                     <div class="map-popup__title" style="color:#64748b;">${U.escapeHtml(p.name || 'Без названия')}</div>`;
                 if (p.district) popup += `<div class="map-popup__row"><span class="map-popup__label">Район:</span> ${U.escapeHtml(p.district)}</div>`;
-                return popup + `<div class="map-popup__row" style="color:#64748b; font-size:12px; margin-top:8px;">Аптек нет</div></div>`;
+                return popup + `<div class="map-popup__row" style="color:#64748b; font-size:12px; margin-top:8px;"></div></div>`;
             });
 
             markersLayer.addLayer(marker);
